@@ -1,0 +1,230 @@
+{
+  "id": "9hstgl4",
+  "name": "BharatDoc AI Validator",
+  "blocks": [
+    {
+      "id": "ncseu4e",
+      "type": "document",
+      "title": "Document 1",
+      "expected": "tax invoice",
+      "verify": true,
+      "onMismatch": "stop",
+      "sample": "synthetic-invoice-deccan-0352",
+      "fileName": null,
+      "after": []
+    },
+    {
+      "id": "b54mi4i",
+      "type": "extract",
+      "title": "Fields 1",
+      "doc": "ncseu4e",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "invoice_number",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "invoice_date",
+          "kind": "date",
+          "hint": ""
+        },
+        {
+          "key": "vendor_name",
+          "kind": "str",
+          "hint": "Who issued the document or sells the goods"
+        },
+        {
+          "key": "vendor_gstin",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "vendor_address",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "buyer_name",
+          "kind": "str",
+          "hint": "The organisation or person it is addressed to or bought by"
+        },
+        {
+          "key": "buyer_gstin",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "buyer_address",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "po_number",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "place_of_supply",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "due_date",
+          "kind": "date",
+          "hint": ""
+        },
+        {
+          "key": "subtotal",
+          "kind": "num",
+          "hint": "The total of the lines before any tax"
+        },
+        {
+          "key": "cgst",
+          "kind": "num",
+          "hint": "Central GST charged. Empty when it is not charged"
+        },
+        {
+          "key": "sgst",
+          "kind": "num",
+          "hint": "State GST charged. Empty when it is not charged"
+        },
+        {
+          "key": "igst",
+          "kind": "num",
+          "hint": "Integrated GST, charged instead of CGST and SGST on sales between states. Empty when CGST and SGST are charged"
+        },
+        {
+          "key": "total_amount",
+          "kind": "num",
+          "hint": "The grand total payable, with all taxes"
+        },
+        {
+          "key": "amount_in_words",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "line_items",
+          "kind": "str",
+          "hint": "One row for each line of the table"
+        }
+      ],
+      "when": null,
+      "after": [
+        "ncseu4e"
+      ]
+    },
+    {
+      "id": "giljrkv",
+      "type": "check",
+      "title": "Checks 1",
+      "rules": [
+        {
+          "id": "iaw2ry2",
+          "field": "b54mi4i.vendor_gstin",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "5qorqxd",
+          "field": "b54mi4i.invoice_number",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "wxttap6",
+          "field": "b54mi4i.subtotal",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r3gy3wo",
+          "field": "b54mi4i.cgst",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "lgrs9zz",
+          "field": "b54mi4i.sgst",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "685a3v9",
+          "field": "b54mi4i.igst",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "j0sm03b",
+          "field": "b54mi4i.total_amount",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        }
+      ],
+      "when": null,
+      "after": [
+        "b54mi4i"
+      ]
+    },
+    {
+      "id": "0nain4t",
+      "type": "check",
+      "title": "Checks 2",
+      "rules": [
+        {
+          "id": "dkx8rxz",
+          "field": "b54mi4i.total_amount",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        }
+      ],
+      "when": null,
+      "after": [
+        "giljrkv",
+        "b54mi4i"
+      ]
+    },
+    {
+      "id": "yh6bd99",
+      "type": "review",
+      "title": "Review 1",
+      "instruction": "Review the extracted invoice details. Verify vendor GSTIN, invoice number, subtotal, CGST, SGST, IGST and total amount. Check whether the total matches the tax breakdown. Flag any missing or uncertain information.",
+      "editable": true,
+      "ports": false,
+      "when": null,
+      "after": [
+        "0nain4t"
+      ]
+    }
+  ]
+}
