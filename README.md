@@ -12,7 +12,7 @@ A Document Intelligence prototype designed to extract important information from
 
 \*\*Version:\*\* Prototype v1.0
 
-[BharatDoc AI Validator Dashboard](...)
+![BharatDoc AI Validator Dashboard](screenshots/dashboard.png)
 
 \## Project Overview
 
