@@ -1,104 +1,110 @@
-\# BharatDoc AI Validator
+# BharatDoc AI Validator
 
 
 
-\*\*GST Invoice Extraction \& Validation Dashboard\*\*
+**GST Invoice Extraction & Validation Dashboard**
 
 
 
-A Document Intelligence prototype designed to extract important information from GST invoices, validate invoice details, and detect duplicate documents.
+A document intelligence prototype designed to extract important information from GST invoices, validate invoice details, and detect duplicate documents.
 
 
 
-\*\*Version:\*\* Prototype v1.0
-
-![BharatDoc AI Validator Dashboard](dashboard.png)
-
-\## Project Overview
+**Version:** Prototype v1.1.0
 
 
 
-BharatDoc AI Validator is a document intelligence application that helps process GST invoice documents through automated text extraction, structured data extraction, validation rules, and duplicate detection.
+## Project Overview
 
 
 
-The current prototype uses PDF text extraction and rule-based validation.
+BharatDoc AI Validator is a document processing application that helps automate GST invoice information extraction, validation, and duplicate detection.
 
 
 
-\## Key Features
+The current prototype supports PDF text extraction and OCR-based processing of scanned invoice images, followed by rule-based validation.
 
 
 
-\- PDF invoice upload and processing.
-
-\- Invoice number and date extraction.
-
-\- Vendor and buyer information extraction.
-
-\- GSTIN extraction and format validation.
-
-\- Subtotal, CGST, SGST and IGST extraction.
-
-\- GST amount and invoice total validation.
-
-\- Seven automated invoice validation checks.
-
-\- Exact duplicate detection using SHA-256.
-
-\- Semantic duplicate detection using invoice number and vendor GSTIN.
-
-\- Invoice history dashboard.
-
-\- PDF validation report.
+## Key Features
 
 
 
-\## Technology Stack
+- PDF invoice upload and processing.
+
+- OCR support for scanned invoice images using Tesseract.
+
+- Invoice number and date extraction.
+
+- Vendor and buyer information extraction.
+
+- GSTIN extraction and format validation.
+
+- Subtotal, CGST, SGST and IGST extraction.
+
+- GST amount and invoice total validation.
+
+- Seven automated invoice validation checks.
+
+- Exact duplicate detection using SHA-256.
+
+- Semantic duplicate detection using invoice number and vendor GSTIN.
+
+- Invoice history dashboard.
+
+- Printable PDF validation report.
 
 
 
-\- Python
-
-\- FastAPI
-
-\- Uvicorn
-
-\- HTML, CSS and JavaScript
-
-\- PyPDF
-
-\- Regular Expressions
-
-\- Pandas
-
-\- OpenPyXL
-
-\- Python-Dotenv
+## Technology Stack
 
 
 
-\## Application Workflow
+- Python
+
+- FastAPI
+
+- Uvicorn
+
+- HTML, CSS and JavaScript
+
+- PyPDF
+
+- Tesseract OCR
+
+- pdf2image and Poppler
+
+- Regular Expressions
+
+- Pandas
+
+- OpenPyXL
+
+- Python-Dotenv
 
 
 
-1\. Upload a GST invoice PDF.
-
-2\. Extract invoice text.
-
-3\. Identify invoice and GST details.
-
-4\. Validate GSTIN format and invoice amounts.
-
-5\. Check for exact and semantic duplicates.
-
-6\. Display validation results on the dashboard.
-
-7\. Review invoice history and validation report.
+## Application Workflow
 
 
 
-\## Validation Checks
+1. Upload a GST invoice PDF or supported image.
+
+2. Extract invoice text using PDF extraction or OCR.
+
+3. Identify invoice and GST details.
+
+4. Validate GSTIN format and invoice amounts.
+
+5. Check for exact and semantic duplicates.
+
+6. Display extracted information and validation results.
+
+7. Review invoice history and print the validation report.
+
+
+
+## Validation Checks
 
 
 
@@ -106,27 +112,27 @@ The prototype performs seven checks:
 
 
 
-1\. Invoice number is present.
+1. Invoice number is present.
 
-2\. Vendor GSTIN is present.
+2. Vendor GSTIN is present.
 
-3\. Vendor GSTIN format is valid.
+3. Vendor GSTIN format is valid.
 
-4\. Subtotal and total amount are present.
+4. Subtotal and total amount are present.
 
-5\. Tax structure is valid.
+5. Tax structure is valid.
 
-6\. Invoice amounts are non-negative.
+6. Invoice amounts are non-negative.
 
-7\. Invoice total matches the tax calculation.
-
-
-
-\## Installation and Setup
+7. Invoice total matches the tax calculation.
 
 
 
-\### 1. Clone the repository
+## Installation and Setup
+
+
+
+### 1. Clone the repository
 
 
 
@@ -140,7 +146,7 @@ cd BharatDoc-AI-Validator
 
 
 
-\### 2. Create a virtual environment
+### 2. Create a virtual environment
 
 
 
@@ -152,7 +158,7 @@ python -m venv venv
 
 
 
-\### 3. Activate the virtual environment
+### 3. Activate the virtual environment
 
 
 
@@ -168,19 +174,27 @@ venv\\Scripts\\activate
 
 
 
-\### 4. Install dependencies
+### 4. Install dependencies
 
 
 
 ```bash
 
-pip install fastapi uvicorn python-dotenv python-multipart requests pandas openpyxl pypdf
+pip install fastapi uvicorn python-dotenv python-multipart requests pandas openpyxl pypdf pdf2image pytesseract pillow
 
 ```
 
 
 
-\### 5. Run the application
+### 5. Configure OCR dependencies
+
+
+
+Install Tesseract OCR and Poppler on your system and configure their paths if they are not automatically detected.
+
+
+
+### 6. Run the application
 
 
 
@@ -192,75 +206,71 @@ uvicorn main:app --reload
 
 
 
-\### 6. Open the dashboard
+### 7. Open the dashboard
 
 
 
-http://127.0.0.1:8000
+Dashboard: http://127.0.0.1:8000
 
 
 
-API documentation:
+API documentation: http://127.0.0.1:8000/docs
 
 
 
-http://127.0.0.1:8000/docs
+## Current Prototype Status
 
 
 
-\## Current Prototype Status
+- PDF text extraction: Implemented and tested.
+
+- Scanned invoice OCR: Implemented and tested.
+
+- GST invoice data extraction: Implemented and tested.
+
+- Seven validation checks: Tested successfully.
+
+- Exact duplicate detection: Tested successfully.
+
+- Invoice history: Implemented.
+
+- Printable PDF validation report: Implemented.
 
 
 
-\- PDF text extraction: Implemented.
-
-\- GST invoice data extraction: Implemented.
-
-\- Seven validation checks: Tested successfully.
-
-\- Exact duplicate detection: Tested successfully.
-
-\- Semantic duplicate detection: Tested successfully.
-
-\- Invoice history: Implemented.
-
-\- PDF validation report: Implemented.
+## Current Limitations
 
 
 
-\## Current Limitations
+- Extraction uses a combination of OCR and rule-based logic.
+
+- Complex invoice layouts may require additional extraction rules.
+
+- BharatGen Patram 1.5 API integration is planned, subject to API access.
+
+- Invoice history currently uses local file storage rather than a database.
+
+- GSTIN format validation does not verify GSTIN authenticity.
 
 
 
-\- Scanned PDF and image OCR is not yet implemented.
-
-\- Current extraction is rule-based, not a fully AI-powered extraction pipeline.
-
-\- BharatGen Patram 1.5 API integration is planned, subject to API access.
-
-\- Invoice history currently uses local file storage rather than a database.
-
-\- GSTIN format validation does not verify GSTIN authenticity.
+## Future Enhancements
 
 
 
-\## Future Enhancements
+- Integrate BharatGen Patram 1.5 for document intelligence.
+
+- Improve structured invoice data extraction.
+
+- Introduce database-backed invoice history.
+
+- Enhance error handling and document security.
+
+- Improve support for different invoice layouts.
 
 
 
-\- Integrate BharatGen Patram 1.5 for document intelligence.
-
-\- Add OCR support for scanned invoices and images.
-
-\- Improve structured invoice data extraction.
-
-\- Introduce database-backed invoice history.
-
-\- Enhance error handling and document security.
-
-
-
-\## Disclaimer
+## Disclaimer
 
 
 
@@ -268,13 +278,9 @@ This application is an experimental document intelligence prototype. Its automat
 
 
 
-\---
+---
 
 
 
-\*\*Developed for FORGE 2027 – Document Intelligence Track.\*\*
-
-
-
-
+**Developed for FORGE 2027 – Document Intelligence Track.**
 
